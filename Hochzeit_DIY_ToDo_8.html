@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Hochzeit DIY To-Do Liste · Anton & Bianca · 18. August 2026">
+<meta property="og:title" content="♡ Anton & Bianca · Hochzeit DIY">
+<meta property="og:description" content="Unsere DIY Hochzeits-Aufgaben – 18. August 2026">
+<title>♡ Anton & Bianca · Hochzeit DIY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --euk-dark:    #3D5A4C;
+  --euk-med:     #6B9080;
+  --euk-light:   #A4C3B2;
+  --euk-pale:    #CCE3D8;
+  --euk-whisper: #EAF4EF;
+  --euk-cream:   #F6F9F7;
+  --text-dark:   #2C3E35;
+  --text-mid:    #5A7267;
+  --text-light:  #8FAF9F;
+  --white:       #ffffff;
+  --border:      #C8DDD4;
+  --shadow:      0 2px 12px rgba(61,90,76,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--euk-cream);color:var(--text-dark);min-height:100vh;}
+
+/* ── HEADER ── */
+header{background:var(--white);border-bottom:1px solid var(--border);padding:1.4rem 2rem 1.2rem;position:sticky;top:0;z-index:100;box-shadow:var(--shadow);}
+.header-inner{max-width:920px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:0.6rem;}
+.header-names{font-family:'Tangerine',cursive;font-weight:700;font-size:3rem;color:var(--euk-med);letter-spacing:2px;line-height:1;}
+.header-title{font-family:'Inter',sans-serif;font-size:0.95rem;font-weight:600;color:var(--euk-dark);letter-spacing:1.5px;text-transform:uppercase;}
+.header-sub{font-size:0.72rem;color:var(--text-light);margin-top:1px;}
+.header-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:2px;}
+
+/* ── BUTTONS ── */
+.btn{padding:7px 14px;border-radius:8px;border:1.5px solid var(--euk-light);background:var(--white);color:var(--euk-dark);font-size:0.78rem;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px;font-family:inherit;}
+.btn:hover{background:var(--euk-whisper);border-color:var(--euk-med);}
+.btn.primary{background:var(--euk-dark);color:var(--white);border-color:var(--euk-dark);}
+.btn.primary:hover{background:var(--euk-med);border-color:var(--euk-med);}
+.admin-badge{display:inline-flex;align-items:center;gap:5px;font-size:0.7rem;font-weight:700;background:var(--euk-pale);color:var(--euk-dark);border:1.5px solid var(--euk-light);border-radius:99px;padding:3px 10px;}
+.admin-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--euk-med);}
+
+/* ── COUNTDOWN ── */
+.countdown-wrap{background:linear-gradient(135deg,var(--euk-dark) 0%,var(--euk-med) 100%);padding:1rem 2rem;}
+.countdown-inner{max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.countdown-label{font-size:0.8rem;color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:6px;font-weight:500;}
+.countdown-units{display:flex;gap:8px;align-items:center;}
+.countdown-unit{text-align:center;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:6px 12px;min-width:56px;backdrop-filter:blur(4px);}
+.countdown-num{font-size:1.5rem;font-weight:700;color:#fff;line-height:1;}
+.countdown-lbl{font-size:0.58rem;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.6px;margin-top:2px;}
+.countdown-sep{font-size:1.3rem;color:rgba(255,255,255,0.4);font-weight:300;margin-bottom:14px;}
+.countdown-done{font-size:1rem;font-weight:700;color:#fff;text-align:center;}
+
+/* ── GUEST BANNER ── */
+.guest-banner{max-width:920px;margin:.8rem auto 0;padding:0 1.5rem;}
+.guest-banner-inner{background:var(--euk-whisper);border:1px solid var(--euk-pale);border-radius:10px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.guest-banner-inner p{font-size:0.78rem;color:var(--text-mid);}
+.guest-banner-inner strong{color:var(--euk-dark);}
+
+/* ── STATS ── */
+.stats-bar{max-width:920px;margin:1rem auto 0;padding:0 1.5rem;display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;}
+.stat{display:flex;align-items:center;gap:5px;font-size:0.78rem;color:var(--text-mid);}
+.stat-num{font-weight:700;font-size:1rem;color:var(--euk-dark);}
+.progress-bar-wrap{flex:1;min-width:100px;height:6px;background:var(--euk-pale);border-radius:99px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--euk-light),var(--euk-med));border-radius:99px;transition:width .5s ease;}
+
+/* ── SEARCH + FILTER ── */
+.search-wrap{max-width:920px;margin:1rem auto 0;padding:0 1.5rem;}
+.search-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:9px 14px 9px 38px;font-size:0.85rem;background:var(--white);color:var(--text-dark);font-family:inherit;outline:none;transition:border-color .15s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238FAF9F' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;}
+.search-input:focus{border-color:var(--euk-med);}
+.filter-bar{max-width:920px;margin:.5rem auto 0;padding:0 1.5rem;display:flex;gap:6px;flex-wrap:wrap;}
+.filter-btn{padding:4px 12px;border-radius:99px;border:1.5px solid var(--border);background:var(--white);font-size:0.74rem;font-weight:600;cursor:pointer;color:var(--text-mid);transition:all .15s;font-family:inherit;}
+.filter-btn.active{background:var(--euk-dark);color:var(--white);border-color:var(--euk-dark);}
+.filter-btn:hover:not(.active){background:var(--euk-whisper);}
+
+/* ── MAIN ── */
+main{max-width:920px;margin:1.4rem auto 4rem;padding:0 1.5rem;}
+
+/* ── CATEGORY ── */
+.category-block{margin-bottom:1.4rem;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+.category-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--euk-pale);border:1px solid var(--border);border-bottom:none;cursor:pointer;user-select:none;border-radius:12px 12px 0 0;}
+.category-header:hover{background:var(--euk-light);}
+.cat-title{font-size:0.78rem;font-weight:700;color:var(--euk-dark);text-transform:uppercase;letter-spacing:.8px;}
+.cat-meta{display:flex;align-items:center;gap:8px;}
+.cat-count{font-size:0.7rem;color:var(--text-mid);background:var(--white);border-radius:99px;padding:1px 8px;border:1px solid var(--border);}
+.cat-toggle{font-size:0.65rem;color:var(--text-light);}
+
+/* ── TASK ── */
+.tasks-list{border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;overflow:hidden;background:var(--white);}
+.task-card{border-bottom:1px solid var(--border);transition:background .1s;}
+.task-card:last-child{border-bottom:none;}
+.task-card.done{opacity:.55;}
+.task-card.done .task-title{text-decoration:line-through;color:var(--text-mid);}
+.task-main{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;cursor:pointer;}
+.task-main:hover{background:var(--euk-whisper);}
+.task-check{width:20px;height:20px;border-radius:6px;border:2px solid var(--euk-light);background:var(--white);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;}
+.task-check.checked{background:var(--euk-med);border-color:var(--euk-med);}
+.task-check.checked::after{content:'';width:10px;height:6px;border-left:2px solid white;border-bottom:2px solid white;transform:rotate(-45deg) translate(1px,-1px);display:block;}
+.guest-mode .task-check{cursor:default;pointer-events:none;}
+.task-info{flex:1;min-width:0;}
+.task-title{font-size:0.87rem;font-weight:600;color:var(--text-dark);line-height:1.35;}
+.task-tech{font-size:0.71rem;color:var(--text-mid);margin-top:2px;}
+.task-actions{display:flex;gap:4px;opacity:0;transition:opacity .15s;flex-shrink:0;}
+.task-card:hover .task-actions{opacity:1;}
+.icon-btn{width:26px;height:26px;border:1px solid var(--border);border-radius:6px;background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--text-mid);transition:all .12s;font-family:inherit;}
+.icon-btn:hover{background:var(--euk-whisper);color:var(--euk-dark);border-color:var(--euk-light);}
+.icon-btn.del:hover{background:#fff0f0;color:#c44;border-color:#e88;}
+.icon-btn:disabled{opacity:.3;cursor:default;}
+
+/* ── STEPS ── */
+.task-steps{padding:0 14px 10px 44px;display:none;}
+.task-steps.open{display:block;}
+.steps-group-label{font-size:0.65rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;font-weight:600;}
+.step-item{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--border);}
+.step-item:last-child{border-bottom:none;}
+.step-check{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--euk-light);background:var(--white);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.step-check.checked{background:var(--euk-pale);border-color:var(--euk-med);}
+.step-check.checked::after{content:'';width:7px;height:4px;border-left:1.5px solid var(--euk-dark);border-bottom:1.5px solid var(--euk-dark);transform:rotate(-45deg) translate(1px,-1px);display:block;}
+.guest-mode .step-check{cursor:default;pointer-events:none;}
+.step-text{font-size:0.78rem;color:var(--text-mid);flex:1;line-height:1.3;}
+.step-text.done{text-decoration:line-through;color:var(--text-light);}
+.step-num{font-size:0.65rem;color:var(--text-light);min-width:16px;flex-shrink:0;}
+
+/* ── NOTES ── */
+.task-notes-area{padding:0 14px 12px 44px;display:none;}
+.task-notes-area.open{display:block;}
+.notes-label{font-size:0.65rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;font-weight:600;}
+.notes-input{width:100%;border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:0.8rem;color:var(--text-dark);background:var(--euk-whisper);resize:vertical;min-height:52px;font-family:inherit;outline:none;transition:border-color .15s;}
+.notes-input:focus{border-color:var(--euk-med);background:var(--white);}
+.note-readonly{font-size:0.8rem;color:var(--text-mid);background:var(--euk-whisper);border:1px solid var(--border);border-radius:8px;padding:7px 10px;min-height:36px;white-space:pre-wrap;}
+.note-guest-label{font-size:0.65rem;color:var(--euk-med);text-transform:uppercase;letter-spacing:.5px;margin:8px 0 3px;font-weight:700;}
+.note-guest-input{width:100%;border:1.5px solid var(--euk-pale);border-radius:8px;padding:7px 10px;font-size:0.8rem;color:var(--text-dark);background:var(--white);resize:vertical;min-height:46px;font-family:inherit;outline:none;transition:border-color .15s;}
+.note-guest-input:focus{border-color:var(--euk-light);}
+.note-save-btn{margin-top:6px;padding:5px 14px;border-radius:7px;border:1.5px solid var(--euk-light);background:var(--euk-whisper);color:var(--euk-dark);font-size:0.74rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;}
+.note-save-btn:hover{background:var(--euk-pale);}
+
+/* ── PRIO BADGE ── */
+.prio-badge{font-size:0.62rem;font-weight:700;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:middle;}
+.prio-1{background:#fde8e8;color:#b84040;}
+.prio-2{background:#fef0e0;color:#b06020;}
+.prio-3{background:#e6f4ee;color:#3d7a58;}
+
+/* ── ADD TASK BTN ── */
+.add-task-btn{width:100%;padding:10px;border:none;border-top:2px dashed var(--euk-pale);background:var(--euk-whisper);color:var(--euk-med);font-size:0.78rem;font-weight:600;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;}
+.add-task-btn:hover{background:var(--euk-pale);color:var(--euk-dark);}
+
+/* ── PIN SCREEN ── */
+.pin-screen{display:none;position:fixed;inset:0;background:rgba(44,62,53,.5);z-index:300;align-items:center;justify-content:center;backdrop-filter:blur(3px);}
+.pin-screen.open{display:flex;}
+.pin-box{background:var(--white);border-radius:18px;padding:2rem;width:300px;text-align:center;box-shadow:0 12px 40px rgba(44,62,53,.22);}
+.pin-box h2{font-family:'Inter',sans-serif;font-weight:700;font-size:1.1rem;color:var(--euk-dark);margin-bottom:.3rem;}
+.pin-box p{font-size:0.76rem;color:var(--text-mid);margin-bottom:1.2rem;}
+.pin-dots{display:flex;justify-content:center;gap:10px;margin-bottom:1.4rem;}
+.pin-dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--euk-light);background:var(--white);transition:all .15s;}
+.pin-dot.filled{background:var(--euk-dark);border-color:var(--euk-dark);}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.pin-key{padding:12px;border-radius:10px;border:1.5px solid var(--border);background:var(--euk-whisper);font-size:1.1rem;font-weight:600;color:var(--euk-dark);cursor:pointer;transition:all .12s;font-family:inherit;}
+.pin-key:hover{background:var(--euk-pale);}
+.pin-key:active{transform:scale(.95);}
+.pin-error{color:#c44;font-size:0.74rem;margin-top:8px;min-height:18px;}
+.pin-cancel{font-size:0.74rem;color:var(--text-light);margin-top:10px;cursor:pointer;text-decoration:underline;}
+
+/* ── MODAL ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(44,62,53,.4);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(2px);}
+.modal-bg.open{display:flex;}
+.modal{background:var(--white);border-radius:16px;padding:1.8rem;width:90%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 12px 40px rgba(44,62,53,.2);}
+.modal h2{font-family:'Inter',sans-serif;font-weight:700;font-size:1.1rem;color:var(--euk-dark);margin-bottom:1.1rem;}
+.form-row{margin-bottom:13px;}
+.form-row label{display:block;font-size:0.72rem;font-weight:700;color:var(--text-mid);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;}
+.form-row input,.form-row select,.form-row textarea{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:0.85rem;color:var(--text-dark);background:var(--euk-whisper);font-family:inherit;outline:none;transition:border-color .15s;}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--euk-med);background:var(--white);}
+.steps-editor-wrap{background:var(--euk-whisper);border:1.5px solid var(--border);border-radius:8px;padding:8px;margin-bottom:6px;}
+.step-edit-row{display:flex;gap:5px;align-items:center;margin-bottom:5px;border-radius:6px;padding:3px 4px;transition:background .1s;}
+.step-edit-row:last-child{margin-bottom:0;}
+.step-edit-row.drag-over{background:var(--euk-pale);}
+.step-edit-row.dragging{opacity:.35;}
+.step-edit-row input{flex:1;margin:0;background:var(--white);border:1px solid var(--border);}
+.drag-handle{cursor:grab;color:var(--text-light);font-size:1rem;padding:0 1px;user-select:none;flex-shrink:0;}
+.drag-handle:active{cursor:grabbing;}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:1.3rem;}
+
+/* ── MOBILE ── */
+@media(max-width:600px){
+  header{padding:1rem 1rem .9rem;}
+  .header-names{font-size:1.6rem;}
+  main,.stats-bar,.search-wrap,.filter-bar,.guest-banner{padding-left:1rem;padding-right:1rem;}
+  .countdown-wrap{padding:.8rem 1rem;}
+  .countdown-inner{justify-content:center;text-align:center;}
+  .countdown-units{gap:6px;}
+  .countdown-unit{min-width:46px;padding:5px 8px;}
+  .countdown-num{font-size:1.2rem;}
+  .task-actions{opacity:1;}
+}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:2rem;font-size:0.72rem;color:var(--text-light);}
+</style>
+</head>
+<body>
+
+<!-- PIN SCREEN -->
+<div class="pin-screen" id="pin-screen">
+  <div class="pin-box">
+    <h2>Admin-Zugang</h2>
+    <p>Gib deinen 4-stelligen PIN ein</p>
+    <div class="pin-dots">
+      <div class="pin-dot" id="d0"></div><div class="pin-dot" id="d1"></div>
+      <div class="pin-dot" id="d2"></div><div class="pin-dot" id="d3"></div>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key" onclick="pinPress('0')" style="grid-column:2">0</button>
+      <button class="pin-key" onclick="pinDel()" style="font-size:.85rem">⌫</button>
+    </div>
+    <div class="pin-error" id="pin-error"></div>
+    <div class="pin-cancel" onclick="closePin()">Abbrechen</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div style="text-align:center">
+      <div class="header-names">Anton &amp; Bianca</div>
+      <div class="header-title">Hochzeit DIY To-Do</div>
+      <div class="header-sub" id="header-sub">Klicke auf eine Aufgabe um Schritte &amp; Notizen zu sehen</div>
+    </div>
+    <div class="header-actions" id="header-actions"></div>
+  </div>
+</header>
+
+<!-- COUNTDOWN -->
+<div class="countdown-wrap">
+  <div class="countdown-inner">
+    <div class="countdown-label"><span>♡</span> Noch bis zur Hochzeit · 18. August 2026</div>
+    <div class="countdown-units" id="countdown-units">
+      <div class="countdown-unit"><div class="countdown-num" id="cd-days">--</div><div class="countdown-lbl">Tage</div></div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit"><div class="countdown-num" id="cd-hours">--</div><div class="countdown-lbl">Std</div></div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit"><div class="countdown-num" id="cd-mins">--</div><div class="countdown-lbl">Min</div></div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit"><div class="countdown-num" id="cd-secs">--</div><div class="countdown-lbl">Sek</div></div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="stats-bar" id="stats-bar"></div>
+
+<div class="search-wrap">
+  <input class="search-input" type="text" placeholder="Aufgaben durchsuchen …" oninput="renderAll()" id="search-input">
+</div>
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="setFilter('all',this)">Alle</button>
+  <button class="filter-btn" onclick="setFilter('open',this)">Offen</button>
+  <button class="filter-btn" onclick="setFilter('done',this)">Fertig ✓</button>
+  <button class="filter-btn" onclick="setFilter('1',this)">🔴 Hoch</button>
+  <button class="filter-btn" onclick="setFilter('2',this)">🟠 Mittel</button>
+  <button class="filter-btn" onclick="setFilter('3',this)">🟢 Niedrig</button>
+</div>
+
+<main id="main-content"></main>
+
+<footer>♡ Anton &amp; Bianca · 18. August 2026</footer>
+
+<!-- EDIT/ADD MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="closeModalBg(event)">
+  <div class="modal">
+    <h2 id="modal-title">Aufgabe bearbeiten</h2>
+    <div class="form-row"><label>Aufgabe</label><input type="text" id="f-name" placeholder="Name der Aufgabe"></div>
+    <div class="form-row"><label>Kategorie</label><input type="text" id="f-cat" placeholder="z.B. Dekoration, Papeterie …"></div>
+    <div class="form-row"><label>Werkzeug / Technik</label><input type="text" id="f-tech" placeholder="z.B. Laser / Plotter"></div>
+    <div class="form-row">
+      <label>Priorität</label>
+      <select id="f-prio">
+        <option value="1">🔴 Hoch — zuerst erledigen</option>
+        <option value="2" selected>🟠 Mittel — zeitnah angehen</option>
+        <option value="3">🟢 Niedrig — wenn Zeit bleibt</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Arbeitsschritte <span style="font-weight:400;text-transform:none;font-size:.68rem;color:var(--text-light)">— ziehen oder Pfeile zum Sortieren</span></label>
+      <div class="steps-editor-wrap"><div id="steps-editor"></div></div>
+      <button class="btn" style="font-size:.74rem;width:100%;justify-content:center" onclick="addStepField()">+ Schritt hinzufügen</button>
+    </div>
+    <div class="form-row"><label>Admin-Notiz</label><textarea id="f-note" rows="2" placeholder="Anmerkungen, Links, Ideen …"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Abbrechen</button>
+      <button class="btn primary" onclick="saveModal()">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PIN='1234';
+const DEFAULT_TASKS=[
+  {id:1,cat:"Bücher & Alben",name:"Rezeptebuch",steps:["Lasern","Lasieren","Zusammenbauen"],tech:"Laser / Handwerk",prio:1,done:false,stepsDone:[],note:""},
+  {id:2,cat:"Bücher & Alben",name:"Gästebuch",steps:["Lasern","Lasieren","Epoxidharz auftragen","Zusammenbauen"],tech:"Laser / Epoxidharz",prio:1,done:false,stepsDone:[],note:""},
+  {id:3,cat:"Bücher & Alben",name:"Stammbuch",steps:["Design erstellen","Lasern","Lasieren","Zusammenbauen"],tech:"Laser / Handwerk",prio:1,done:false,stepsDone:[],note:""},
+  {id:4,cat:"Dekoration Groß",name:"Makramee Traubogen Vorhang",steps:["Gestell bauen","Knoten knüpfen"],tech:"Makramee / Holz",prio:1,done:false,stepsDone:[],note:""},
+  {id:5,cat:"Dekoration Groß",name:"Willkommensschild",steps:["Holz zuschneiden","Beplotten"],tech:"Holz / Plotter",prio:1,done:false,stepsDone:[],note:""},
+  {id:6,cat:"Dekoration Groß",name:"Brautpaartisch Makramee Vorhang",steps:["Knoten knüpfen"],tech:"Makramee",prio:1,done:false,stepsDone:[],note:""},
+  {id:7,cat:"Spiele & Unterhaltung",name:"Dosenwerfen",steps:["Gestell bauen","Dosen beplotten"],tech:"Holz / Plotter",prio:1,done:false,stepsDone:[],note:""},
+  {id:8,cat:"Spiele & Unterhaltung",name:"Let's Play Tuch",steps:["Tuch nähen","Beplotten","Gestell bauen"],tech:"Nähen / Plotter / Holz",prio:1,done:false,stepsDone:[],note:""},
+  {id:9,cat:"Schilder & Wegweiser",name:"Schilder Plotten",steps:["Gästebuchschild plotten","Geschenke/Karten-Schild","Barschild plotten"],tech:"Plotter",prio:2,done:false,stepsDone:[],note:""},
+  {id:10,cat:"Schilder & Wegweiser",name:"Wegweiser bauen",steps:["Holz zuschneiden","Beplotten","Montieren"],tech:"Holz / Plotter",prio:2,done:false,stepsDone:[],note:""},
+  {id:11,cat:"Schilder & Wegweiser",name:"Stand-Spiegel beplotten",steps:["Motiv designen","Beplotten"],tech:"Plotter",prio:2,done:false,stepsDone:[],note:""},
+  {id:12,cat:"Schilder & Wegweiser",name:"Fensterscheibe beplotten",steps:["Tagesablauf designen","Beplotten"],tech:"Plotter",prio:2,done:false,stepsDone:[],note:""},
+  {id:13,cat:"Schilder & Wegweiser",name:"Sitzplan",steps:["Sitzplan erstellen","Drucken","An Spiegel anbringen","Wachssiegel befestigen"],tech:"Design / Druck",prio:2,done:false,stepsDone:[],note:""},
+  {id:14,cat:"Textil & Nähen",name:"Wimpelkette",steps:["Stoff zuschneiden","Nähen","Aufhängen"],tech:"Nähen",prio:2,done:false,stepsDone:[],note:""},
+  {id:15,cat:"Textil & Nähen",name:"Barbanner",steps:["Nähen","Beplotten"],tech:"Nähen / Plotter",prio:2,done:false,stepsDone:[],note:""},
+  {id:16,cat:"Dekoration Klein",name:"Makramee Gläser (groß)",steps:["Garn vorbereiten","Knoten knüpfen"],tech:"Makramee",prio:2,done:false,stepsDone:[],note:""},
+  {id:17,cat:"Dekoration Klein",name:"Makramee Gläser auskämmen",steps:["Garn auskämmen","Form bringen"],tech:"Makramee",prio:2,done:false,stepsDone:[],note:""},
+  {id:18,cat:"Dekoration Klein",name:"Makramee Holzringe",steps:["Holzringe lasern","Knoten knüpfen"],tech:"Laser / Makramee",prio:2,done:false,stepsDone:[],note:""},
+  {id:19,cat:"Dekoration Klein",name:"Makramee Wimpel (Torten-Tisch)",steps:["Knoten knüpfen"],tech:"Makramee",prio:2,done:false,stepsDone:[],note:""},
+  {id:20,cat:"Zeremonien-Objekte",name:"Ringhalter Herz",steps:["Design erstellen","Herz fräsen","Schleifen / finishen"],tech:"CNC Fräse",prio:2,done:false,stepsDone:[],note:""},
+  {id:21,cat:"Zeremonien-Objekte",name:"Torten-Baumstamm Herzgravur",steps:["Baumstamm vorbereiten","Herzgravur lasern"],tech:"Laser",prio:2,done:false,stepsDone:[],note:""},
+  {id:22,cat:"Papeterie",name:"Lose",steps:["Design erstellen","Drucken","Schneiden","Bekleben"],tech:"Design / Druck",prio:3,done:false,stepsDone:[],note:""},
+  {id:23,cat:"Papeterie",name:"Getränkekarte / QR-Code Karte",steps:["Design erstellen","QR-Code generieren","Drucken","Schneiden"],tech:"Design / Druck",prio:3,done:false,stepsDone:[],note:""},
+  {id:24,cat:"Papeterie",name:"Menükarte",steps:["Design erstellen","Drucken","Schneiden"],tech:"Design / Druck",prio:3,done:false,stepsDone:[],note:""},
+  {id:25,cat:"Papeterie",name:"Tischnummer",steps:["Design erstellen","Plotten"],tech:"Plotter",prio:3,done:false,stepsDone:[],note:""},
+  {id:26,cat:"Extras & Details",name:"Servietten & Taschentücher prägen",steps:["Motiv auswählen","Prägen"],tech:"Prägezange",prio:3,done:false,stepsDone:[],note:""},
+  {id:27,cat:"Extras & Details",name:"Kleiderbügel beplotten",steps:["Motiv designen","Beplotten"],tech:"Plotter",prio:3,done:false,stepsDone:[],note:""},
+  {id:28,cat:"Extras & Details",name:"Notfallkörbchen beplotten",steps:["Körbe besorgen","Beplotten","Befüllen"],tech:"Plotter",prio:3,done:false,stepsDone:[],note:""},
+  {id:29,cat:"Extras & Details",name:"Getränkehalter bauen",steps:["Holz zuschneiden","Zusammenbauen","Schleifen"],tech:"Holz",prio:3,done:false,stepsDone:[],note:""},
+  {id:30,cat:"Extras & Details",name:"Kindergeschenke",steps:["Idee festlegen","Materialien kaufen","Zusammenstellen"],tech:"Kreativ",prio:3,done:false,stepsDone:[],note:""},
+  {id:31,cat:"Spiele & Unterhaltung",name:"Wer bin ich Spiel",steps:["Bilder drucken","Karten zuschneiden","Spiel zusammenbauen"],tech:"Druck / Handwerk",prio:3,done:false,stepsDone:[],note:""},
+];
+
+let tasks=[],nextId=100,activeFilter='all',editingId=null,collapsedCats={},isAdmin=false,pinBuffer='',stepFields=[],dragSrcIdx=null;
+
+function loadData(){
+  try{
+    const s=localStorage.getItem('wedding_diy_v4');
+    if(s){const d=JSON.parse(s);tasks=d.tasks||DEFAULT_TASKS;nextId=d.nextId||100;collapsedCats=d.collapsedCats||{};}
+    else tasks=JSON.parse(JSON.stringify(DEFAULT_TASKS));
+    isAdmin=sessionStorage.getItem('wedding_admin')==='1';
+  }catch(e){tasks=JSON.parse(JSON.stringify(DEFAULT_TASKS));}
+}
+function saveData(){localStorage.setItem('wedding_diy_v4',JSON.stringify({tasks,nextId,collapsedCats}));}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* PIN */
+function openPin(){pinBuffer='';updateDots();document.getElementById('pin-error').textContent='';document.getElementById('pin-screen').classList.add('open');}
+function closePin(){document.getElementById('pin-screen').classList.remove('open');}
+function pinPress(d){
+  if(pinBuffer.length>=4)return;
+  pinBuffer+=d;updateDots();
+  if(pinBuffer.length===4){
+    if(pinBuffer===ADMIN_PIN){isAdmin=true;sessionStorage.setItem('wedding_admin','1');closePin();renderHeader();renderAll();}
+    else{document.getElementById('pin-error').textContent='Falscher PIN, bitte nochmal.';setTimeout(()=>{pinBuffer='';updateDots();document.getElementById('pin-error').textContent='';},900);}
+  }
+}
+function pinDel(){pinBuffer=pinBuffer.slice(0,-1);updateDots();}
+function updateDots(){for(let i=0;i<4;i++)document.getElementById('d'+i).classList.toggle('filled',i<pinBuffer.length);}
+
+/* HEADER */
+function renderHeader(){
+  const sub=document.getElementById('header-sub');
+  const acts=document.getElementById('header-actions');
+  if(isAdmin){
+    sub.textContent='Admin-Modus — du kannst alles bearbeiten';
+    acts.innerHTML=`<span class="admin-badge"><span class="dot"></span>Admin</span>
+      <button class="btn" onclick="exportJSON()">⬇ Export</button>
+      <button class="btn" onclick="document.getElementById('import-file').click()">⬆ Import</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importJSON(event)">
+      <button class="btn" onclick="logoutAdmin()">Abmelden</button>
+      <button class="btn primary" onclick="openAddModal()">+ Aufgabe</button>`;
+  }else{
+    sub.textContent='Gäste-Ansicht — Notizen hinzufügen möglich';
+    acts.innerHTML=`<button class="btn primary" onclick="openPin()">🔑 Admin-Login</button>`;
+  }
+}
+function logoutAdmin(){isAdmin=false;sessionStorage.removeItem('wedding_admin');renderHeader();renderAll();}
+
+/* STATS */
+function renderStats(){
+  const total=tasks.length,done=tasks.filter(t=>t.done).length,pct=total?Math.round(done/total*100):0;
+  document.getElementById('stats-bar').innerHTML=`
+    <div class="stat"><span class="stat-num">${total}</span>&nbsp;Projekte</div>
+    <div class="stat"><span class="stat-num">${done}</span>&nbsp;fertig</div>
+    <div class="stat"><span class="stat-num">${total-done}</span>&nbsp;offen</div>
+    <div class="stat" style="flex:1;gap:10px"><div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div><span class="stat-num">${pct}%</span></div>`;
+}
+
+/* RENDER */
+function getCats(){const o=[],s=new Set();tasks.forEach(t=>{if(!s.has(t.cat)){o.push(t.cat);s.add(t.cat);}});return o;}
+function getFiltered(){
+  const q=(document.getElementById('search-input')?.value||'').toLowerCase();
+  return tasks.filter(t=>{
+    if(q&&!t.name.toLowerCase().includes(q)&&!t.cat.toLowerCase().includes(q)&&!t.tech.toLowerCase().includes(q))return false;
+    if(activeFilter==='open')return!t.done;
+    if(activeFilter==='done')return t.done;
+    if(activeFilter==='1'||activeFilter==='2'||activeFilter==='3')return t.prio===parseInt(activeFilter);
+    return true;
+  });
+}
+
+function renderAll(){
+  renderStats();
+  const filtered=getFiltered(),cats=getCats();
+  const main=document.getElementById('main-content');
+  const gCls=isAdmin?'':' guest-mode';
+  let html='';
+  cats.forEach(cat=>{
+    const ct=filtered.filter(t=>t.cat===cat);
+    if(!ct.length)return;
+    const collapsed=collapsedCats[cat];
+    const doneCat=ct.filter(t=>t.done).length;
+    html+=`<div class="category-block">
+      <div class="category-header" onclick="toggleCat('${esc(cat)}')">
+        <span class="cat-title">${esc(cat)}</span>
+        <span class="cat-meta"><span class="cat-count">${doneCat}/${ct.length}</span><span class="cat-toggle">${collapsed?'▶':'▼'}</span></span>
+      </div>`;
+    if(!collapsed){
+      html+=`<div class="tasks-list${gCls}">`;
+      ct.forEach(t=>{
+        const sd=t.stepsDone||[],st=(t.steps||[]).length;
+        html+=`<div class="task-card${t.done?' done':''}" id="task-${t.id}">
+          <div class="task-main" onclick="toggleTask(${t.id})">
+            <div class="task-check${t.done?' checked':''}"${isAdmin?` onclick="toggleDone(event,${t.id})"`:''} ></div>
+            <div class="task-info">
+              <div class="task-title">${esc(t.name)}<span class="prio-badge prio-${t.prio}">${['','HOCH','MITTEL','NIEDRIG'][t.prio]}</span></div>
+              <div class="task-tech">${esc(t.tech)}${st?` · ${sd.length}/${st} Schritte`:''}</div>
+            </div>`;
+        if(isAdmin)html+=`<div class="task-actions" onclick="event.stopPropagation()"><button class="icon-btn" onclick="openEditModal(${t.id})" title="Bearbeiten">✎</button><button class="icon-btn del" onclick="deleteTask(${t.id})" title="Löschen">✕</button></div>`;
+        html+=`</div>`;
+        if(t._open){
+          if(st){
+            html+=`<div class="task-steps open"><div class="steps-group-label">Arbeitsschritte</div>`;
+            (t.steps||[]).forEach((s,i)=>{
+              const isDone=sd.includes(i);
+              html+=`<div class="step-item">
+                <div class="step-check${isDone?' checked':''}"${isAdmin?` onclick="toggleStep(${t.id},${i})"`:''} ></div>
+                <span class="step-num">${i+1}.</span>
+                <span class="step-text${isDone?' done':''}">${esc(s)}</span>
+              </div>`;
+            });
+            html+=`</div>`;
+          }
+          html+=`<div class="task-notes-area open">`;
+          if(isAdmin){
+            html+=`<div class="notes-label">Admin-Notiz</div><textarea class="notes-input" onchange="saveNote(${t.id},this.value)" onblur="saveNote(${t.id},this.value)">${esc(t.note||'')}</textarea>`;
+          }else{
+            if(t.note)html+=`<div class="notes-label">Notiz</div><div class="note-readonly">${esc(t.note)}</div>`;
+            html+=`<div class="note-guest-label">✏ Deine Notiz</div>
+              <textarea class="note-guest-input" id="gnote-${t.id}" placeholder="Schreib hier deine Notiz …">${esc(t.guestNote||'')}</textarea>
+              <button class="note-save-btn" onclick="saveGuestNote(${t.id})">Notiz speichern ✓</button>`;
+          }
+          html+=`</div>`;
+        }
+        html+=`</div>`;
+      });
+      if(isAdmin)html+=`<button class="add-task-btn" onclick="openAddModal('${esc(cat)}')">+ Aufgabe in „${esc(cat)}" hinzufügen</button>`;
+      html+=`</div>`;
+    }
+    html+=`</div>`;
+  });
+  if(!html)html=`<div style="text-align:center;color:var(--text-light);padding:3rem;font-size:.9rem">Keine Aufgaben gefunden.</div>`;
+  main.innerHTML=html;
+}
+
+function toggleCat(cat){collapsedCats[cat]=!collapsedCats[cat];saveData();renderAll();}
+function toggleTask(id){const t=tasks.find(t=>t.id===id);if(t){t._open=!t._open;renderAll();}}
+function toggleDone(e,id){e.stopPropagation();const t=tasks.find(t=>t.id===id);if(t){t.done=!t.done;saveData();renderAll();}}
+function toggleStep(id,idx){
+  const t=tasks.find(t=>t.id===id);if(!t)return;
+  if(!t.stepsDone)t.stepsDone=[];
+  const i=t.stepsDone.indexOf(idx);
+  if(i>=0)t.stepsDone.splice(i,1);else t.stepsDone.push(idx);
+  if(t.steps&&t.stepsDone.length===t.steps.length)t.done=true;
+  t._open=true;saveData();renderAll();
+}
+function saveNote(id,val){const t=tasks.find(t=>t.id===id);if(t){t.note=val;saveData();}}
+function saveGuestNote(id){
+  const el=document.getElementById('gnote-'+id);if(!el)return;
+  const t=tasks.find(t=>t.id===id);
+  if(t){t.guestNote=el.value;saveData();el.style.borderColor='var(--euk-med)';setTimeout(()=>el.style.borderColor='',1500);}
+}
+function deleteTask(id){if(!confirm('Aufgabe wirklich löschen?'))return;tasks=tasks.filter(t=>t.id!==id);saveData();renderAll();}
+function setFilter(f,btn){activeFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderAll();}
+
+/* MODAL */
+function openAddModal(cat){
+  if(!isAdmin)return;
+  editingId=null;
+  document.getElementById('modal-title').textContent='Neue Aufgabe';
+  document.getElementById('f-name').value='';
+  document.getElementById('f-cat').value=cat||'';
+  document.getElementById('f-tech').value='';
+  document.getElementById('f-prio').value='2';
+  document.getElementById('f-note').value='';
+  stepFields=[''];renderStepFields();
+  document.getElementById('modal-bg').classList.add('open');
+}
+function openEditModal(id){
+  if(!isAdmin)return;
+  const t=tasks.find(t=>t.id===id);if(!t)return;
+  editingId=id;
+  document.getElementById('modal-title').textContent='Aufgabe bearbeiten';
+  document.getElementById('f-name').value=t.name;
+  document.getElementById('f-cat').value=t.cat;
+  document.getElementById('f-tech').value=t.tech;
+  document.getElementById('f-prio').value=String(t.prio);
+  document.getElementById('f-note').value=t.note||'';
+  stepFields=t.steps&&t.steps.length?[...t.steps]:[''];
+  renderStepFields();
+  document.getElementById('modal-bg').classList.add('open');
+}
+function renderStepFields(){
+  document.getElementById('steps-editor').innerHTML=stepFields.map((s,i)=>`
+    <div class="step-edit-row" draggable="true" data-idx="${i}"
+      ondragstart="dragStart(event,${i})" ondragover="dragOver(event,${i})"
+      ondragleave="dragLeave(event)" ondrop="dragDrop(event,${i})" ondragend="dragEnd(event)">
+      <span class="drag-handle" title="Verschieben">⠿</span>
+      <span style="font-size:.7rem;color:var(--text-light);min-width:16px;flex-shrink:0">${i+1}.</span>
+      <input type="text" value="${esc(s)}" oninput="stepFields[${i}]=this.value" placeholder="Schritt ${i+1}">
+      <button class="icon-btn" onclick="moveStep(${i},-1)" title="Nach oben"${i===0?' disabled':''}>↑</button>
+      <button class="icon-btn" onclick="moveStep(${i},1)" title="Nach unten"${i===stepFields.length-1?' disabled':''}>↓</button>
+      <button class="icon-btn del" onclick="removeStepField(${i})" title="Löschen">✕</button>
+    </div>`).join('');
+}
+function moveStep(i,dir){const j=i+dir;if(j<0||j>=stepFields.length)return;[stepFields[i],stepFields[j]]=[stepFields[j],stepFields[i]];renderStepFields();}
+function dragStart(e,i){dragSrcIdx=i;e.dataTransfer.effectAllowed='move';e.currentTarget.classList.add('dragging');}
+function dragOver(e,i){e.preventDefault();e.dataTransfer.dropEffect='move';document.querySelectorAll('.step-edit-row').forEach(r=>r.classList.remove('drag-over'));e.currentTarget.classList.add('drag-over');}
+function dragLeave(e){e.currentTarget.classList.remove('drag-over');}
+function dragDrop(e,i){e.preventDefault();if(dragSrcIdx===null||dragSrcIdx===i)return;const m=stepFields.splice(dragSrcIdx,1)[0];stepFields.splice(i,0,m);dragSrcIdx=null;renderStepFields();}
+function dragEnd(e){document.querySelectorAll('.step-edit-row').forEach(r=>r.classList.remove('dragging','drag-over'));dragSrcIdx=null;}
+function addStepField(){stepFields.push('');renderStepFields();}
+function removeStepField(i){stepFields.splice(i,1);if(!stepFields.length)stepFields=[''];renderStepFields();}
+function saveModal(){
+  const name=document.getElementById('f-name').value.trim();
+  if(!name){alert('Bitte einen Namen eingeben.');return;}
+  const cat=document.getElementById('f-cat').value.trim()||'Allgemein';
+  const tech=document.getElementById('f-tech').value.trim();
+  const prio=parseInt(document.getElementById('f-prio').value);
+  const note=document.getElementById('f-note').value;
+  const steps=stepFields.filter(s=>s.trim());
+  if(editingId!==null){const t=tasks.find(t=>t.id===editingId);if(t)Object.assign(t,{name,cat,tech,prio,note,steps});}
+  else tasks.push({id:nextId++,cat,name,steps,tech,prio,done:false,stepsDone:[],note,_open:false});
+  saveData();renderAll();closeModal();
+}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');editingId=null;}
+function closeModalBg(e){if(e.target===document.getElementById('modal-bg'))closeModal();}
+
+/* EXPORT / IMPORT */
+function exportJSON(){
+  const blob=new Blob([JSON.stringify({tasks,nextId},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hochzeit-diy-backup.json';a.click();
+}
+function importJSON(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(d.tasks){tasks=d.tasks;nextId=d.nextId||100;saveData();renderAll();alert('Import erfolgreich!');}}catch{alert('Fehler beim Importieren.');}};
+  r.readAsText(file);e.target.value='';
+}
+
+/* COUNTDOWN */
+function updateCountdown(){
+  const diff=new Date('2026-08-18T00:00:00')-new Date();
+  if(diff<=0){document.getElementById('countdown-units').innerHTML='<div class="countdown-done">🎉 Heute ist der große Tag! ♡</div>';return;}
+  const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+  document.getElementById('cd-days').textContent=String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent=String(s).padStart(2,'0');
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+loadData();renderHeader();renderAll();
+</script>
+</body>
+</html>
